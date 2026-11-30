@@ -21,6 +21,7 @@
 |---|---|
 | `app/` | **기본판**: 모델 프록시 + 규칙 판별 대체 + 분석 기록(SQLite) + 공유받기 |
 | `proxy_only/` | **배포판**: 모델 서버로만 판정 (대체 판별 없음 — 오판을 숨기지 않도록), 응답 형식 정규화 |
+| `frontend/` | **웹 화면** (React · Vite · Tailwind): 문자 입력 → 분석 중 → 위험 / 안전 결과, 받은 문자 목록, 기록 |
 
 ## 기능 (`app/`)
 | 엔드포인트 | 하는 일 |
@@ -53,3 +54,11 @@ uvicorn app.main:app --reload --port 8000     # 문서: http://localhost:8000/do
 | `DB_PATH` | 기록 DB 위치 (기본 `./data/app.db`) |
 
 Docker: `docker build -t smishing-guard . && docker run -p 8000:8000 -e MODEL_URL=... smishing-guard`
+
+### 프론트엔드
+```bash
+cd frontend
+cp .env.example .env      # VITE_API_BASE=백엔드 주소
+npm install && npm run dev
+```
+`src/app/api/client.ts`가 배포판의 `POST /api/v1/analyze`를 부릅니다. 화면 틀은 Figma에서 잡고 내보낸 뒤, API 연동과 결과 화면을 붙였습니다. UI 컴포넌트는 shadcn/ui(MIT)이고, 출처는 `frontend/ATTRIBUTIONS.md`에 있습니다.
