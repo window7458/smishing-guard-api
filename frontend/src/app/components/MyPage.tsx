@@ -31,8 +31,8 @@ export function MyPage({ onNavigate }: MyPageProps) {
             <span className="text-4xl">👤</span>
           </div>
           <div className="text-white flex-1">
-            <h3 className="text-2xl font-bold mb-2">이도현</h3>
-            <div className="text-sm opacity-90">dohyun@smashing.com</div>
+            <h3 className="text-2xl font-bold mb-2">홍길동</h3>
+            <div className="text-sm opacity-90">user@example.com</div>
           </div>
         </div>
       </div>
